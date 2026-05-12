@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تقرير الطالب كرار محمود</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* تنسيق الهيدر (أعلى اليمين) */
+        .header-info {
+            text-align: right;
+            line-height: 1.6;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* تنسيق وسط الصفحة */
+        .student-info {
+            text-align: center;
+            margin: 40px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .student-info h2 { color: #2980b9; }
+        .student-info h3 { color: #7f8c8d; }
+
+        /* تنسيق الجدول الملون */
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) { background-color: #ecf0f1; }
+        tr:hover { background-color: #d1ecf1; transition: 0.3s; }
+
+        .grade {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        /* تنسيق منطقة الكانفاس */
+        .canvas-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        canvas {
+            background: #87CEEB; /* لون السماء */
+            border: 3px solid #f1c40f;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-info">
+        وزارة التعليم العالي والبحث العلمي<br>
+        الجامعة التقنية الجنوبية<br>
+        كلية البوليتكنك / القرنة<br>
+        قسم هندسة تقنيات الحاسوب والذكاء الاصطناعي
+    </div>
+
+    <div class="student-info">
+        <h2>إعداد الطالب: كرار محمود</h2>
+        <h3>إشراف الأستاذ: علي فارس</h3>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>العمر</th>
+                <th>التقدير</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>كرار محمود</td>
+                <td>30</td>
+                <td class="grade">امتياز</td>
+            </tr>
+            <tr>
+                <td>غيث عادل</td>
+                <td>33</td>
+                <td class="grade">امتياز</td>
+            </tr>
+            <tr>
+                <td>مسلم حسام</td>
+                <td>35</td>
+                <td class="grade">امتياز</td>
+            </tr>
+            <tr>
+                <td>موتمن ماجد</td>
+                <td>25</td>
+                <td class="grade">امتياز</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="canvas-container">
+        <h3>رسم متحرك (الكانفاس)</h3>
+        <canvas id="myCanvas" width="400" height="300"></canvas>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let y = 150; // مكان الشمس الابتدائي
+        let direction = 1; // اتجاه الحركة
+
+        function drawSun() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // مسح الإطار القديم
+
+            // رسم الشمس
+            ctx.beginPath();
+            ctx.arc(200, y, 40, 0, Math.PI * 2);
+            ctx.fillStyle = "#f1c40f";
+            ctx.fill();
+            
+            // إضافة أشعة بسيطة
+            ctx.strokeStyle = "#e67e22";
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            // تحديث مكان الشمس للحركة
+            y += direction * 2;
+
+            // تغيير الاتجاه عند الوصول للحواف
+            if (y > 250 || y < 50) {
+                direction *= -1;
+            }
+
+            requestAnimationFrame(drawSun); // تكرار الرسم لعمل أنميشن
+        }
+
+        drawSun(); // تشغيل الدالة لأول مرة
+    </script>
+
+</body>
+</html>
